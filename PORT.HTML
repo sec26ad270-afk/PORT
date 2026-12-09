@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Editor Portfolio</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #121212;
+            color: #f1f1f1;
+            line-height: 1.6;
+        }
+        /* Header & Navigation */
+        header {
+            background-color: #1a1a1a;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2c2c2c;
+        }
+        header h1 {
+            font-size: 24px;
+            color: #f59e0b;
+            letter-spacing: 1px;
+        }
+        nav a {
+            color: #e5e5e5;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #f59e0b;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.9)), url('https://unsplash.com') center/cover;
+            text-align: center;
+            padding: 120px 20px;
+        }
+        .hero h2 {
+            font-size: 44px;
+            margin-bottom: 15px;
+        }
+        .hero span {
+            color: #f59e0b;
+        }
+        .hero p {
+            font-size: 18px;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: #cccccc;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #f59e0b;
+            color: #121212;
+            padding: 12px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn:hover {
+            background-color: #d97706;
+            transform: translateY(-2px);
+        }
+        /* Common Section Styles */
+        section {
+            padding: 70px 10%;
+        }
+        h3.section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 45px;
+            color: #ffffff;
+        }
+        h3.section-title span {
+            color: #f59e0b;
+        }
+        /* About Section */
+        .about-text {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: 17px;
+            color: #b3b3b3;
+        }
+        /* Tools & Software Section */
+        .tools-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .tool-badge {
+            background: #1e1e1e;
+            padding: 15px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #f59e0b;
+            border: 1px solid #333;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        /* Portfolio Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .gallery-card {
+            background: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #2c2c2c;
+            transition: transform 0.3s;
+        }
+        .gallery-card:hover {
+            transform: translateY(-6px);
+        }
+        .gallery-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-info {
+            padding: 20px;
+        }
+        .gallery-info h4 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #ffffff;
+        }
+        .gallery-info p {
+            color: #999999;
+            font-size: 15px;
+        }
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .service-box {
+            background: #1a1a1a;
+            padding: 30px 20px;
+            border-radius: 8px;
+            border-top: 3px solid #f59e0b;
+        }
+        .service-box h4 {
+            margin-bottom: 10px;
+            font-size: 19px;
+        }
+        .service-box p {
+            color: #a3a3a3;
+            font-size: 14px;
+        }
+        /* Contact Section */
+        .contact {
+            background-color: #181818;
+            text-align: center;
+            border-top: 1px solid #2c2c2c;
+        }
+        .contact p {
+            margin-bottom: 12px;
+            font-size: 17px;
+            color: #cccccc;
+        }
+        /* Footer */
+        footer {
+            background-color: #0d0d0d;
+            color: #666666;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>SAJAN S</S></h1>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#gallery">Portfolio</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h2>Creative <span>Photo Editor</span> & Retoucher</h2>
+        <p>Transforming raw captures into visual masterpieces through color grading, high-end retouching, and photo manipulation.</p>
+        <a href="#gallery" class="btn">Explore My Edits</a>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+        <h3 class="section-title">About <span>Me</span></h3>
+        <p class="about-text">
+            I am a professional photo editor specializing in portrait retouching, wedding color grading, e-commerce product editing, and creative compositing. With an eye for detail, lighting, and natural skin tones, I help photographers, brands, and creators bring their visual vision to life.
+        </p>
+    </section>
+
+    <!-- Software & Tools -->
+    <section id="tools">
+        <h3 class="section-title">Editing <span>Tools</span></h3>
+        <div class="tools-container">
+            <div class="tool-badge">Adobe Photoshop</div>
+            <div class="tool-badge">Adobe Lightroom</div>
+            <div class="tool-badge">Capture One</div>
+            <div class="tool-badge">Camera Raw</div>
+            <div class="tool-badge">Color Grading</div>
+        </div>
+    </section>
+
+    <!-- Portfolio Gallery -->
+    <section id="gallery">
+        <h3 class="section-title">Featured <span>Edits</span></h3>
+        <div class="gallery-grid">
+            <div class="gallery-card">
+                <img src="PHOTO2" alt="Portrait Retouching">
+                <div class="gallery-info">
+                    <h4>High-End Portrait Retouch</h4>
+                    <p>Frequency separation, natural skin texture preservation, and studio lighting enhancement.</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="PHOTO1" alt="Wedding Color Grading">
+                <div class="gallery-info">
+                    <h4>Wedding Color Grading</h4>
+                    <p>Warm cinematic tones, dynamic range recovery, and consistent batch editing in Lightroom.</p>
+                </div>
+            </div>
+            <div class="gallery-card">
+                <img src="PHOTO3" alt="Product Editing">
+                <div class="gallery-info">
+                    <h4>Commercial Product Retouch</h4>
+                    <p>Background cleanup, reflection control, and sharp color accuracy for e-commerce brands.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h3 class="section-title">My <span>Services</span></h3>
+        <div class="services-grid">
+            <div class="service-box">
+                <h4>Skin & Beauty Retouch</h4>
+                <p>Blemish removal, dodge & burn, and natural skin smoothing for fashion and portraits.</p>
+            </div>
+            <div class="service-box">
+                <h4>Color Correction</h4>
+                <p>Custom presets, moody tones, and balanced exposure for weddings and events.</p>
+            </div>
+            <div class="service-box">
+                <h4>Photo Manipulation</h4>
+                <p>Sky replacement, object removal, and creative surreal composites.</p>
+            </div>
+            <div class="service-box">
+                <h4>E-Commerce Editing</h4>
+                <p>Clipping path, shadow creation, and high-volume catalog retouching.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h3 class="section-title">Let's <span>Work Together</span></h3>
+        <p>Available for freelance projects, wedding batch editing, and brand collaborations.</p>
+        <p><strong>Email:</strong> yourname@example.com</p>
+Use code with caution.
+Instagram: @ySAZZXXN_20X
+Phone / WhatsApp: +91 79043622733
+© 2026 Your Name. All rights reserved.
